@@ -1,0 +1,53 @@
+Two setup scripts are in the project root. Each one creates the Python virtualenv, installs the API and UI packages, and copies `config/settings.json` from the example if you do not already have one.
+
+**Ubuntu**
+
+```bash
+cd /path/to/Library_mgmt
+bash setup.sh
+```
+
+On Ubuntu the script also installs Python and Node with `apt` when they are missing. That step asks for your sudo password.
+
+**Windows PowerShell**
+
+```powershell
+cd E:\YOgi\Library_mgmt
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
+```
+
+**Windows Git Bash** uses the same shell script:
+
+```bash
+cd /e/YOgi/Library_mgmt
+bash setup.sh
+```
+
+Python 3.11+ and Node.js 20+ must already be installed on Windows. The script stops if either command is missing.
+
+When it finishes, edit `config/settings.json` with your MySQL host, user, and password, then load the schema and start the two processes:
+
+```bash
+mysql -u root -p < database/lms.sql
+```
+
+Ubuntu:
+
+```bash
+backend/.venv/bin/python -m uvicorn app.main:app --app-dir backend --reload --port 8000
+```
+
+Windows PowerShell:
+
+```powershell
+backend\.venv\Scripts\python -m uvicorn app.main:app --app-dir backend --reload --port 8000
+```
+
+In a second terminal:
+
+```bash
+cd frontend
+npm run dev
+```
+
+Open http://localhost:5173 and sign in with `admin@library.local` / `ChangeMe123!`. MySQL 8 still has to be running on the machine. The scripts do not install the database server.

@@ -1,0 +1,52 @@
+{
+  "server_type": "http",
+  "server_ip": "127.0.0.1",
+  "server_public_ip": "",
+  "server_domain": "127.0.0.1:8000",
+  "frontend_url": "http://localhost:5173",
+  "use_current_origin": true,
+  "port": "8000",
+  "api_version": "v1",
+  "Debug_mode": "True",
+  "databases": {
+    "lms": {
+      "db_name": "lms",
+      "db_user": "lms",
+      "db_password": "1234",
+      "db_port": 3306,
+      "db_ip": "127.0.0.1",
+      "description": "Library database"
+    }
+  },
+  "redis": {
+    "redis_host": "127.0.0.1",
+    "redis_port": 6379,
+    "redis_db": 0,
+    "redis_password": "",
+    "celery_broker_url": "redis://127.0.0.1:6379/0",
+    "celery_result_backend": "redis://127.0.0.1:6379/0"
+  },
+  "cors_origins": [
+    "http://localhost:5173",
+    "http://localhost:8080",
+    "http://127.0.0.1:5173",
+    "http://127.0.0.1:8000"
+  ],
+  "jwt": {
+    "jwt_secret_key": "CHANGE_ME_TO_A_LONG_RANDOM_STRING",
+    "jwt_algorithm": "HS256",
+    "jwt_access_token_expire_minutes": 15
+  },
+  "admin": {
+    "email": "admin@library.local",
+    "password": "ChangeMe123!",
+    "name": "Library Admin"
+  },
+  "email": {
+    "smtp_server": "",
+    "smtp_port": 587,
+    "smtp_username": "",
+    "smtp_password": "",
+    "from_email": "library@localhost"
+  }
+}
